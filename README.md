@@ -1,4 +1,4 @@
-# 🔞 Auto-Censor — Stable Diffusion WebUI Forge Classic-Neo extension
+# 🔞 Auto-Censor — Forge Classic-Neo extension + ComfyUI nodes
 
 **One-click NSFW detection and censoring, built right into Forge.**
 [NudeNet](https://github.com/notAI-tech/NudeNet) finds the sensitive regions, and you choose how to
@@ -35,7 +35,7 @@ straight to the censor tab with a single button.
 1. Open the **Extensions** tab → **Install from URL**.
 2. Paste:
    ```
-   https://github.com/AllastorV/sd-forge-auto-censor
+   https://github.com/AllastorV/sd-auto-censor
    ```
 3. Click **Install**, then **Apply and restart UI**.
 
@@ -43,9 +43,27 @@ straight to the censor tab with a single button.
 
 ```bash
 cd stable-diffusion-webui-forge/extensions
-git clone https://github.com/AllastorV/sd-forge-auto-censor
+git clone https://github.com/AllastorV/sd-auto-censor
 ```
 Restart Forge.
+
+## 🧩 ComfyUI
+
+The same engine ships as two ComfyUI nodes (category **image/auto-censor**):
+
+```bash
+cd ComfyUI/custom_nodes
+git clone https://github.com/AllastorV/sd-auto-censor
+pip install -r sd-auto-censor/requirements.txt   # use ComfyUI's own python
+```
+Restart ComfyUI.
+
+| Node | What it does |
+|---|---|
+| **Auto-Censor Detect** | NudeNet detection → `boxes` + a `preview` with labelled frames. Inputs: sensitivity, quick pick. |
+| **Auto-Censor** | All 10 styles, shapes, stylize mode and stickers. Without a `boxes` input it detects by itself; an optional `mask` (e.g. from a mask editor) adds your own brush regions. |
+
+Export presets are Forge-only; in ComfyUI use a Save Image node. Custom stickers: drop PNGs into `stickers/custom/`.
 
 > **Dependency:** detection needs `onnxruntime`. The extension installs the CPU build automatically on
 > first launch. For GPU acceleration, install a matching `onnxruntime-gpu` into the Forge venv instead.
